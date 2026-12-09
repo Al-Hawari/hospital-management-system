@@ -119,6 +119,29 @@ def get_all_patients(conn):
     return fetch_dataframe(conn, "SELECT * FROM patients ORDER BY patient_id")
 
 
+def get_patient(conn, patient_id):
+    """One patient's main details as a DataFrame (one row)."""
+    return fetch_dataframe(conn, """
+        SELECT patient_id, first_name, last_name, age, gender, blood_group, phone, city
+        FROM patients WHERE patient_id = ?""", (patient_id,))
+
+
+def get_appointment(conn, appointment_id):
+    """One appointment as a DataFrame (one row)."""
+    return fetch_dataframe(
+        conn, "SELECT * FROM appointments WHERE appointment_id = ?", (appointment_id,)
+    )
+
+
+def get_appointment_with_patient(conn, appointment_id):
+    """An appointment joined with its patient's name and phone."""
+    return fetch_dataframe(conn, """
+        SELECT a.appointment_id, p.first_name, p.last_name, p.phone, a.status
+        FROM appointments AS a
+        JOIN patients AS p ON p.patient_id = a.patient_id
+        WHERE a.appointment_id = ?""", (appointment_id,))
+
+
 def get_all_appointments(conn):
     """All appointments with the patient's name, as a DataFrame."""
     return fetch_dataframe(conn, """

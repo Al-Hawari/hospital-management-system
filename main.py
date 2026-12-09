@@ -57,19 +57,14 @@ def main():
         "2026-12-15", 60,
     )
     print(f"New patient_id: {patient_id}   New appointment_id: {appointment_id}\n")
-    print(crud.fetch_dataframe(conn, """
-        SELECT patient_id, first_name, last_name, age, gender, blood_group, phone, city
-        FROM patients WHERE patient_id = ?""", (patient_id,)))
+    print(crud.get_patient(conn, patient_id))
     print()
-    print(crud.fetch_dataframe(conn, "SELECT * FROM appointments WHERE appointment_id = ?", (appointment_id,)))
+    print(crud.get_appointment(conn, appointment_id))
 
     section("PART C2 - UPDATE the appointment status and the patient's phone")
     crud.update_appointment_status(conn, appointment_id, "Completed")
     crud.update_patient_phone(conn, patient_id, "+968 9876 5432")
-    print(crud.fetch_dataframe(conn, """
-        SELECT a.appointment_id, p.first_name, p.last_name, p.phone, a.status
-        FROM appointments AS a JOIN patients AS p ON p.patient_id = a.patient_id
-        WHERE a.appointment_id = ?""", (appointment_id,)))
+    print(crud.get_appointment_with_patient(conn, appointment_id))
     print("\nStatus changed Scheduled -> Completed, phone changed to +968 9876 5432")
 
     section("PART C3 - DELETE an appointment, then a patient (cascade)")
