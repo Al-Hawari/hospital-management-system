@@ -13,8 +13,11 @@ one existing patient.
 import sqlite3
 from pathlib import Path
 
+import pandas as pd
+
 BASE_DIR = Path(__file__).parent
 DB_PATH = BASE_DIR / "hospital.db"
+DATA_DIR = BASE_DIR / "data"
 
 
 def get_connection(db_path=DB_PATH):
@@ -76,3 +79,38 @@ def show_schema(conn):
         for fk in conn.execute(f"PRAGMA foreign_key_list({table})"):
             # fk = (id, seq, parent_table, from_column, to_column, on_update, on_delete, match)
             print(f"  FOREIGN KEY: {fk[3]} -> {fk[2]}({fk[4]})  ON DELETE {fk[6]}")
+
+
+def load_csv_data(conn):
+    """Read both CSV files into DataFrames and store them in the tables.
+
+    Patients are loaded first: appointments refer to them through the
+    foreign key, so the patients must already exist.
+    """
+    patients = pd.read_csv(DATA_DIR / "patients.csv")
+    appointments = pd.read_csv(DATA_DIR / "appointments.csv")
+
+    # if_exists="append" keeps the table design from create_tables().
+    patients.to_sql("patients", conn, if_exists="append", index=False)
+    appointments.to_sql("appointments", conn, if_exists="append", index=False)
+    conn.commit()
+
+
+def count_rows(conn, table):
+    """Return the number of rows in a table."""
+    return conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+
+
+def check_foreign_key(conn):
+    """Show that the foreign key works: an appointment for a patient
+    who does not exist is rejected by the database."""
+    try:
+        conn.execute(
+            "INSERT INTO appointments (patient_id, department, doctor, appointment_date, fee, status) "
+            "VALUES (9999, 'Cardiology', 'Dr. Layla Hassan', '2026-12-20', 50, 'Scheduled')"
+        )
+        conn.commit()
+        print("Inserted an appointment for patient 9999 (foreign key NOT enforced!)")
+    except sqlite3.IntegrityError as error:
+        conn.rollback()
+        print(f"Appointment for non-existent patient 9999 rejected: {error}")
