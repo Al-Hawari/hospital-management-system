@@ -3,7 +3,36 @@ Part C - Connecting SQLite with Python.
 
 Insert, update and delete records using parameterised SQL. The "?"
 placeholders let sqlite3 fill in the values safely, which prevents SQL
-injection.
+injection. Records are retrieved into pandas DataFrames, and two queries
+use the logical operators AND, OR and NOT.
+"""
+
+import pandas as pd
+
+# Query 1 - AND + OR:
+# female patients older than 35 whose blood group is O+ or O-.
+QUERY_1 = """
+    SELECT patient_id, first_name, last_name, age, gender, blood_group
+    FROM patients
+    WHERE gender = 'female'
+      AND age > 35
+      AND (blood_group = 'O+' OR blood_group = 'O-')
+    ORDER BY age DESC
+"""
+
+# Query 2 - AND + OR + NOT (joins both tables through the foreign key):
+# Cardiology or Neurology appointments costing more than 80 OMR
+# that were not cancelled.
+QUERY_2 = """
+    SELECT a.appointment_id,
+           p.first_name || ' ' || p.last_name AS patient,
+           a.department, a.doctor, a.appointment_date, a.fee, a.status
+    FROM appointments AS a
+    JOIN patients AS p ON p.patient_id = a.patient_id
+    WHERE (a.department = 'Cardiology' OR a.department = 'Neurology')
+      AND a.fee > 80
+      AND NOT a.status = 'Cancelled'
+    ORDER BY a.fee DESC
 """
 
 
@@ -76,3 +105,35 @@ def delete_patient(conn, patient_id):
     cursor = conn.execute("DELETE FROM patients WHERE patient_id = ?", (patient_id,))
     conn.commit()
     return cursor.rowcount
+
+
+# ------------------------------------------------- retrieve to DataFrames ----
+
+def fetch_dataframe(conn, sql, params=()):
+    """Run any SELECT statement and return the result as a DataFrame."""
+    return pd.read_sql_query(sql, conn, params=params)
+
+
+def get_all_patients(conn):
+    """All patients as a DataFrame."""
+    return fetch_dataframe(conn, "SELECT * FROM patients ORDER BY patient_id")
+
+
+def get_all_appointments(conn):
+    """All appointments with the patient's name, as a DataFrame."""
+    return fetch_dataframe(conn, """
+        SELECT a.*, p.first_name || ' ' || p.last_name AS patient
+        FROM appointments AS a
+        JOIN patients AS p ON p.patient_id = a.patient_id
+        ORDER BY a.appointment_id
+    """)
+
+
+def run_query_1(conn):
+    """Female patients over 35 with blood group O+ or O- (AND, OR)."""
+    return fetch_dataframe(conn, QUERY_1)
+
+
+def run_query_2(conn):
+    """Non-cancelled Cardiology/Neurology appointments over 80 OMR (AND, OR, NOT)."""
+    return fetch_dataframe(conn, QUERY_2)
