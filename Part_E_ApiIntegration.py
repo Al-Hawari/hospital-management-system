@@ -148,6 +148,9 @@ def users_to_dataframe(users):
 
     # Keep only the fields we need and rename them to our column names
     df = df[list(COLUMN_MAP)].rename(columns=COLUMN_MAP)
+        # The API sends dates without leading zeros ("1996-5-30"), but the CSV data uses
+    # "1996-05-30". Convert them to the same YYYY-MM-DD format before storing.
+    df["birth_date"] = pd.to_datetime(df["birth_date"], format="%Y-%m-%d", errors="coerce").dt.strftime("%Y-%m-%d")
 
     # first_name and last_name are NOT NULL in the table, so drop rows without them
     before = len(df)
