@@ -168,7 +168,7 @@ Which now appears in `logs/hospital.log` as:
 2026-12-09 13:34:00 | ERROR    | Part_B_Database       | Could not book appointment for patient 9999 (patient does not exist): FOREIGN KEY constraint failed
 ```
 
-There are no `print()` calls left in the project. Every module gets its own logger with `logging.getLogger(__name__)`, and `Part_G_Logging.py` sends everything to both the terminal and the log file.
+There are no `print()` calls left in the application code (`main.py` and the `Part_` modules). The only ones are in `prepare_data.py`, the one-off script that built the CSV files, which isn't part of the program that runs. Every module gets its own logger with `logging.getLogger(__name__)`, and `Part_G_Logging.py` sends everything to both the terminal and the log file.
 
 ## Tools and techniques we used
 
