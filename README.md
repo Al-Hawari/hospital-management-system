@@ -27,8 +27,8 @@ CSV data, and ends with a short logging demo. Everything is logged to the termin
 
 | Member | Parts | Branch |
 |--------|-------|--------|
-| _Member 1_ | A: Git workflow, B: SQLite database design, C: Python–SQLite connection, D: CSV export/import | `feature/database` |
-| _Member 2_ | E: API integration, F: Debugging, G: Logging | `feature/API`, `feature/logging` |
+| AL Hawari AlAmri | A: Git workflow, B: SQLite database design, C: Python–SQLite connection, D: CSV export/import | `feature/database` |
+| Fahad AlNasri | E: API integration, F: Debugging, G: Logging | `feature/API`, `feature/logging` |
 
 ## Project Structure
 
