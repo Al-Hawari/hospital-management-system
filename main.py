@@ -11,9 +11,9 @@ import sys
 
 import pandas as pd
 
-import crud
-import database
-import export_import
+import Part_C_Crud as crud
+import Part_B_Database as database
+import Part_D_ExportImport as export_import
 
 PAUSE = "--pause" in sys.argv
 
