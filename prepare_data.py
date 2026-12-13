@@ -18,12 +18,17 @@ Usage:
 """
 
 import json
+import logging
 import random
 import urllib.request
 from datetime import date, timedelta
 from pathlib import Path
 
 import pandas as pd
+
+from Part_G_Logging import setup_logging
+
+logger = logging.getLogger("prepare_data")
 
 DATA_DIR = Path(__file__).parent / "data"
 SOURCE_URL = "https://dummyjson.com/users?limit=0"   # limit=0 returns all users
@@ -137,12 +142,13 @@ def main():
     users = fetch_dummyjson_users()
     patients = build_patients(users)
     patients.to_csv(DATA_DIR / "patients.csv", index=False)
-    print(f"Saved {len(patients)} patients to data/patients.csv")
+    logger.info("Saved %d patients to data/patients.csv", len(patients))
 
     appointments = build_appointments(patients["patient_id"].tolist())
     appointments.to_csv(DATA_DIR / "appointments.csv", index=False)
-    print(f"Saved {len(appointments)} appointments to data/appointments.csv")
+    logger.info("Saved %d appointments to data/appointments.csv", len(appointments))
 
 
 if __name__ == "__main__":
+    setup_logging()
     main()
