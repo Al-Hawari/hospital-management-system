@@ -123,7 +123,7 @@ _Screenshots are saved in `docs/screenshots/` and added here._
 | Screenshot | Shows |
 |------------|-------|
 | [01-branches.png](docs/screenshots/01-branches.png) | All four branches on GitHub |
-| [02-commits.png](docs/screenshots/02-commits.png) | Commit history from both team members with feat: / fix: / refactor: / docs: messages |
+| [02-commits.png](docs/screenshots/02-commits.png) | Commit history with feat: / fix: / refactor: messages |
 | [03a-pr1-database.png](docs/screenshots/03a-pr1-database.png) | Pull request #1 from feature/database into main |
 | [03b-pr2-api.png](docs/screenshots/03b-pr2-api.png) | Pull request #2 from feature/API into main |
 | [03c-pr3-logging.png](docs/screenshots/03c-pr3-logging.png) | Pull request #3 from feature/logging into main |
