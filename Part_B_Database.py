@@ -10,10 +10,14 @@ One patient can have many appointments; every appointment belongs to exactly
 one existing patient.
 """
 
+import logging
 import sqlite3
 from pathlib import Path
 
 import pandas as pd
+
+# Part F/G: this module now reports through logging instead of print
+logger = logging.getLogger(__name__)
 
 BASE_DIR = Path(__file__).parent
 DB_PATH = BASE_DIR / "hospital.db"
@@ -71,14 +75,14 @@ def create_tables(conn):
 def show_schema(conn):
     """Print each table's columns, its primary key and its foreign keys."""
     for table in ("patients", "appointments"):
-        print(f"\nTable: {table}")
-        print(f"  {'column':<18}{'type':<10}{'key'}")
+        # print() replaced with logger.info() so the schema is also saved in the log file
+        logger.info("Table: %s", table)
         for _, name, col_type, _, _, is_pk in conn.execute(f"PRAGMA table_info({table})"):
-            print(f"  {name:<18}{col_type:<10}{'PRIMARY KEY' if is_pk else ''}")
+            logger.info("    %-18s%-10s%s", name, col_type, "PRIMARY KEY" if is_pk else "")
 
         for fk in conn.execute(f"PRAGMA foreign_key_list({table})"):
             # fk = (id, seq, parent_table, from_column, to_column, on_update, on_delete, match)
-            print(f"  FOREIGN KEY: {fk[3]} -> {fk[2]}({fk[4]})  ON DELETE {fk[6]}")
+            logger.info("    FOREIGN KEY: %s -> %s(%s)  ON DELETE %s", fk[3], fk[2], fk[4], fk[6])
 
 
 def load_csv_data(conn):
@@ -110,7 +114,9 @@ def check_foreign_key(conn):
             "VALUES (9999, 'Cardiology', 'Dr. Layla Hassan', '2026-12-20', 50, 'Scheduled')"
         )
         conn.commit()
-        print("Inserted an appointment for patient 9999 (foreign key NOT enforced!)")
+        # If we get here the database accepted a bad row, which is a real problem
+        logger.error("Appointment for patient 9999 was accepted: foreign key is NOT enforced!")
     except sqlite3.IntegrityError as error:
         conn.rollback()
-        print(f"Appointment for non-existent patient 9999 rejected: {error}")
+        # print() replaced with logger.error(): booking for a patient who doesn't exist failed
+        logger.error("Could not book appointment for patient 9999 (patient does not exist): %s", error)
