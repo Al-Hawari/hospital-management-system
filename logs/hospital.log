@@ -1,0 +1,221 @@
+2026-12-13 15:09:02 | INFO     | Part_G_Logging        | Logging started, messages are saved to hospital.log
+2026-12-13 15:09:02 | INFO     | main                  | === Hospital Management System started ===
+2026-12-13 15:09:02 | INFO     | main                  | ======================================================================
+2026-12-13 15:09:02 | INFO     | main                  |   PART B1 - Create tables with PRIMARY KEY and FOREIGN KEY
+2026-12-13 15:09:02 | INFO     | main                  | ======================================================================
+2026-12-13 15:09:02 | INFO     | Part_B_Database       | Table: patients
+2026-12-13 15:09:02 | INFO     | Part_B_Database       |     patient_id        INTEGER   PRIMARY KEY
+2026-12-13 15:09:02 | INFO     | Part_B_Database       |     first_name        TEXT      
+2026-12-13 15:09:02 | INFO     | Part_B_Database       |     last_name         TEXT      
+2026-12-13 15:09:02 | INFO     | Part_B_Database       |     age               INTEGER   
+2026-12-13 15:09:02 | INFO     | Part_B_Database       |     gender            TEXT      
+2026-12-13 15:09:02 | INFO     | Part_B_Database       |     birth_date        TEXT      
+2026-12-13 15:09:02 | INFO     | Part_B_Database       |     blood_group       TEXT      
+2026-12-13 15:09:02 | INFO     | Part_B_Database       |     height_cm         REAL      
+2026-12-13 15:09:02 | INFO     | Part_B_Database       |     weight_kg         REAL      
+2026-12-13 15:09:02 | INFO     | Part_B_Database       |     phone             TEXT      
+2026-12-13 15:09:02 | INFO     | Part_B_Database       |     email             TEXT      
+2026-12-13 15:09:02 | INFO     | Part_B_Database       |     city              TEXT      
+2026-12-13 15:09:02 | INFO     | Part_B_Database       | Table: appointments
+2026-12-13 15:09:02 | INFO     | Part_B_Database       |     appointment_id    INTEGER   PRIMARY KEY
+2026-12-13 15:09:02 | INFO     | Part_B_Database       |     patient_id        INTEGER   
+2026-12-13 15:09:02 | INFO     | Part_B_Database       |     department        TEXT      
+2026-12-13 15:09:02 | INFO     | Part_B_Database       |     doctor            TEXT      
+2026-12-13 15:09:02 | INFO     | Part_B_Database       |     diagnosis         TEXT      
+2026-12-13 15:09:02 | INFO     | Part_B_Database       |     appointment_date  TEXT      
+2026-12-13 15:09:02 | INFO     | Part_B_Database       |     fee               REAL      
+2026-12-13 15:09:02 | INFO     | Part_B_Database       |     status            TEXT      
+2026-12-13 15:09:02 | INFO     | Part_B_Database       |     FOREIGN KEY: patient_id -> patients(patient_id)  ON DELETE CASCADE
+2026-12-13 15:09:02 | INFO     | main                  | ======================================================================
+2026-12-13 15:09:02 | INFO     | main                  |   PART B2 - Load data from CSV files into the tables
+2026-12-13 15:09:02 | INFO     | main                  | ======================================================================
+2026-12-13 15:09:02 | INFO     | main                  | patients:     208 rows
+2026-12-13 15:09:02 | INFO     | main                  | appointments: 500 rows
+2026-12-13 15:09:02 | INFO     | main                  | Foreign key test:
+2026-12-13 15:09:02 | ERROR    | Part_B_Database       | Could not book appointment for patient 9999 (patient does not exist): FOREIGN KEY constraint failed
+2026-12-13 15:09:02 | INFO     | main                  | ======================================================================
+2026-12-13 15:09:02 | INFO     | main                  |   PART C1 - INSERT a new patient and an appointment
+2026-12-13 15:09:02 | INFO     | main                  | ======================================================================
+2026-12-13 15:09:02 | INFO     | main                  | New patient_id: 209   New appointment_id: 501
+2026-12-13 15:09:02 | INFO     | main                  | 
+   patient_id first_name  last_name  age  gender blood_group           phone    city
+0         209      Aisha  Al-Harthi   34  female          A+  +968 9123 4567  Muscat
+2026-12-13 15:09:02 | INFO     | main                  | 
+   appointment_id  patient_id  department            doctor   diagnosis appointment_date   fee     status
+0             501         209  Cardiology  Dr. Layla Hassan  Chest Pain       2026-12-15  60.0  Scheduled
+2026-12-13 15:09:02 | INFO     | main                  | ======================================================================
+2026-12-13 15:09:02 | INFO     | main                  |   PART C2 - UPDATE the appointment status and the patient's phone
+2026-12-13 15:09:02 | INFO     | main                  | ======================================================================
+2026-12-13 15:09:02 | INFO     | main                  | 
+   appointment_id first_name  last_name           phone     status
+0             501      Aisha  Al-Harthi  +968 9876 5432  Completed
+2026-12-13 15:09:02 | INFO     | main                  | Status changed Scheduled -> Completed, phone changed to +968 9876 5432
+2026-12-13 15:09:02 | INFO     | main                  | ======================================================================
+2026-12-13 15:09:02 | INFO     | main                  |   PART C3 - DELETE an appointment, then a patient (cascade)
+2026-12-13 15:09:02 | INFO     | main                  | ======================================================================
+2026-12-13 15:09:02 | INFO     | main                  | Appointments before: 501
+2026-12-13 15:09:02 | INFO     | main                  | Deleted appointment 2  -> appointments now: 500
+2026-12-13 15:09:02 | INFO     | main                  | Deleted patient 209  -> patients now: 208, appointments now: 499
+2026-12-13 15:09:02 | INFO     | main                  | (patient 209's appointment was removed automatically by ON DELETE CASCADE)
+2026-12-13 15:09:02 | INFO     | main                  | ======================================================================
+2026-12-13 15:09:02 | INFO     | main                  |   PART C4 - Retrieve records into DataFrames
+2026-12-13 15:09:02 | INFO     | main                  | ======================================================================
+2026-12-13 15:09:02 | INFO     | main                  | patients_df: 208 rows x 12 columns
+2026-12-13 15:09:02 | INFO     | main                  | 
+   patient_id first_name last_name  age  gender blood_group          city
+0           1      Emily   Johnson   29  female          O-       Phoenix
+1           2    Michael  Williams   36    male          B+       Houston
+2           3     Sophia     Brown   43  female          O-    Washington
+3           4      James     Davis   46    male         AB+       Seattle
+4           5       Emma    Miller   31  female         AB-  Jacksonville
+2026-12-13 15:09:02 | INFO     | main                  | appointments_df: 499 rows x 9 columns
+2026-12-13 15:09:02 | INFO     | main                  | 
+   appointment_id         patient        department         diagnosis appointment_date   fee     status
+0               1  Sofia Mitchell     Endocrinology  Thyroid Disorder       2026-01-03  50.0  Completed
+1               3     Avery Scott     Endocrinology  Thyroid Disorder       2026-01-05  70.0  Completed
+2               4   Eleanor Tyler  General Medicine  Routine Check-up       2026-01-05  30.0  Completed
+3               5  James Gonzales       Orthopedics     Sports Injury       2026-01-06  85.0  Completed
+4               6       Maya Reed     Endocrinology   Type 2 Diabetes       2026-01-07  75.0  Completed
+2026-12-13 15:09:02 | INFO     | main                  | ======================================================================
+2026-12-13 15:09:02 | INFO     | main                  |   PART C5 - Query 1 (AND + OR)
+2026-12-13 15:09:02 | INFO     | main                  | ======================================================================
+2026-12-13 15:09:02 | INFO     | main                  | 
+
+    SELECT patient_id, first_name, last_name, age, gender, blood_group
+    FROM patients
+    WHERE gender = 'female'
+      AND age > 35
+      AND (blood_group = 'O+' OR blood_group = 'O-')
+    ORDER BY age DESC
+
+2026-12-13 15:09:02 | INFO     | main                  | 
+   patient_id first_name last_name  age  gender blood_group
+0           3     Sophia     Brown   43  female          O-
+1         182      Ellie   Stewart   42  female          O-
+2          23      Chloe   Morales   40  female          O+
+3         120     Evelyn    Walker   38  female          O-
+4         197    Eleanor   Collins   38  female          O-
+5         111   Isabella   Jackson   37  female          O-
+6         172     Ariana      Ross   37  female          O-
+7          26     Evelyn  Gonzalez   36  female          O+
+2026-12-13 15:09:02 | INFO     | main                  | ======================================================================
+2026-12-13 15:09:02 | INFO     | main                  |   PART C6 - Query 2 (AND + OR + NOT)
+2026-12-13 15:09:02 | INFO     | main                  | ======================================================================
+2026-12-13 15:09:02 | INFO     | main                  | 
+
+    SELECT a.appointment_id,
+           p.first_name || ' ' || p.last_name AS patient,
+           a.department, a.doctor, a.appointment_date, a.fee, a.status
+    FROM appointments AS a
+    JOIN patients AS p ON p.patient_id = a.patient_id
+    WHERE (a.department = 'Cardiology' OR a.department = 'Neurology')
+      AND a.fee > 80
+      AND NOT a.status = 'Cancelled'
+    ORDER BY a.fee DESC
+
+2026-12-13 15:09:02 | INFO     | main                  | 67 matching appointments, first 10:
+2026-12-13 15:09:02 | INFO     | main                  | 
+   appointment_id          patient  department            doctor appointment_date    fee     status
+0             147      Leah Hughes   Neurology   Dr. Omar Khalid       2026-05-28  130.0  Completed
+1             229   Isaac Lawrence   Neurology   Dr. Emma Brooks       2026-08-06  130.0  Completed
+2              91    Owen Sullivan   Neurology   Dr. Omar Khalid       2026-04-09  125.0  Completed
+3             301       Leo Rivera   Neurology   Dr. Omar Khalid       2026-10-01  125.0  Completed
+4             473        Ella Cook   Neurology   Dr. Emma Brooks       2027-02-15  125.0  Scheduled
+5              52   David Martinez  Cardiology  Dr. Layla Hassan       2026-03-01  120.0  Completed
+6              68    Evelyn Walker   Neurology   Dr. Emma Brooks       2026-03-20  120.0  Completed
+7              78  Christian Perez  Cardiology  Dr. Layla Hassan       2026-03-28  120.0  Completed
+8              89      Lucas Allen  Cardiology  Dr. Layla Hassan       2026-04-08  120.0  Completed
+9             117     Nolan Bryant   Neurology   Dr. Emma Brooks       2026-04-30  120.0  Completed
+2026-12-13 15:09:02 | INFO     | main                  | ======================================================================
+2026-12-13 15:09:02 | INFO     | main                  |   PART E - Fetch patients from the public API and store them
+2026-12-13 15:09:02 | INFO     | main                  | ======================================================================
+2026-12-13 15:09:02 | INFO     | Part_E_ApiIntegration | Requesting 100 users from https://dummyjson.com/users
+2026-12-13 15:09:05 | INFO     | Part_E_ApiIntegration | API returned 100 users (HTTP 200)
+2026-12-13 15:09:05 | INFO     | Part_E_ApiIntegration | Saved raw API response to data\api_raw_response.json
+2026-12-13 15:09:05 | INFO     | Part_E_ApiIntegration | Built a DataFrame with 100 rows and 12 columns
+2026-12-13 15:09:05 | INFO     | Part_E_ApiIntegration | Stored 100 patients from the API (0 new, 100 updated)
+2026-12-13 15:09:05 | INFO     | Part_E_ApiIntegration | Wrote 208 patients as JSON to output\patients_from_api.json
+2026-12-13 15:09:05 | INFO     | main                  | First patients in the JSON output:
+2026-12-13 15:09:05 | INFO     | main                  | 
+   patient_id first_name last_name  age  gender blood_group          city
+0           1      Emily   Johnson   29  female          O-       Phoenix
+1           2    Michael  Williams   36    male          B+       Houston
+2           3     Sophia     Brown   43  female          O-    Washington
+3           4      James     Davis   46    male         AB+       Seattle
+4           5       Emma    Miller   31  female         AB-  Jacksonville
+2026-12-13 15:09:05 | INFO     | main                  | ======================================================================
+2026-12-13 15:09:05 | INFO     | main                  |   PART D1 - Export three attributes to CSV
+2026-12-13 15:09:05 | INFO     | main                  | ======================================================================
+2026-12-13 15:09:05 | INFO     | main                  | Exported 208 rows, columns ['first_name', 'last_name', 'blood_group']
+2026-12-13 15:09:05 | INFO     | main                  | File: exports/patient_blood_groups.csv
+2026-12-13 15:09:05 | INFO     | main                  | 
+  first_name last_name blood_group
+0       Ella     Adams          B-
+1    Gabriel     Adams          B+
+2      Henry     Adams         AB+
+3      Lucas     Allen          B-
+4   Isabella  Anderson          A-
+2026-12-13 15:09:05 | INFO     | main                  | ======================================================================
+2026-12-13 15:09:05 | INFO     | main                  |   PART D2 - Import the CSV file back into a DataFrame
+2026-12-13 15:09:05 | INFO     | main                  | ======================================================================
+2026-12-13 15:09:05 | INFO     | main                  | Imported DataFrame: 208 rows x 3 columns
+2026-12-13 15:09:05 | INFO     | main                  | 
+  first_name last_name blood_group
+0       Ella     Adams          B-
+1    Gabriel     Adams          B+
+2      Henry     Adams         AB+
+3      Lucas     Allen          B-
+4   Isabella  Anderson          A-
+2026-12-13 15:09:05 | INFO     | main                  | Patients per blood group (from the imported DataFrame):
+2026-12-13 15:09:05 | INFO     | main                  | 
+blood_group
+B-     31
+O-     31
+AB+    29
+AB-    29
+B+     25
+O+     22
+A+     21
+A-     20
+2026-12-13 15:09:05 | INFO     | main                  | Profiling done: 292862 function calls in 3.319 seconds, details in profile_stats.txt
+2026-12-13 15:09:05 | INFO     | main                  | ======================================================================
+2026-12-13 15:09:05 | INFO     | main                  |   PART G - Logging levels: INFO, WARNING and ERROR
+2026-12-13 15:09:05 | INFO     | main                  | ======================================================================
+2026-12-13 15:09:05 | INFO     | main                  | Found patient 1: Emily Johnson (blood group O-)
+2026-12-13 15:09:05 | WARNING  | main                  | Patient 9999 not found in the database
+2026-12-13 15:09:05 | ERROR    | main                  | Could not save appointment with status 'Lost': CHECK constraint failed: status IN ('Scheduled', 'Completed', 'Cancelled')
+2026-12-13 15:09:05 | INFO     | main                  | Final row counts: patients=208, appointments=499
+2026-12-13 15:09:05 | INFO     | main                  | Done. Database saved to hospital.db
+2026-12-13 15:09:08 | INFO     | Part_G_Logging        | Logging started, messages are saved to hospital.log
+2026-12-13 15:09:08 | INFO     | Part_F_Debugging      | ===== Bug 1: reading the API response =====
+2026-12-13 15:09:08 | ERROR    | Part_F_Debugging      | Bug 1 detected
+Traceback (most recent call last):
+  File "C:\Users\user\Desktop\hospital-management-system\Part_F_Debugging.py", line 134, in run_bug_1
+    buggy_get_names(SAMPLE_API_RESPONSE)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Desktop\hospital-management-system\Part_F_Debugging.py", line 50, in buggy_get_names
+    return [user["firstName"] for user in data]
+            ~~~~^^^^^^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+2026-12-13 15:09:08 | INFO     | Part_F_Debugging      | Fixed version returns: ['Sara', 'Omar']
+2026-12-13 15:09:08 | INFO     | Part_F_Debugging      | ===== Bug 2: wrong column name =====
+2026-12-13 15:09:08 | ERROR    | Part_F_Debugging      | Bug 2 detected
+Traceback (most recent call last):
+  File "C:\Users\user\Desktop\hospital-management-system\Part_F_Debugging.py", line 147, in run_bug_2
+    buggy_insert_patient(conn, user)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\user\Desktop\hospital-management-system\Part_F_Debugging.py", line 62, in buggy_insert_patient
+    conn.execute(
+    ~~~~~~~~~~~~^
+        "INSERT INTO patients (patient_id, first_name, last_name, height) VALUES (?, ?, ?, ?)",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        (user["id"], user["firstName"], user["lastName"], user["height"]),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+sqlite3.OperationalError: table patients has no column named height
+2026-12-13 15:09:08 | INFO     | Part_F_Debugging      | Fixed version stored: ('Omar', 178.0)
+2026-12-13 15:09:08 | INFO     | Part_F_Debugging      | ===== Bug 3: INSERT OR REPLACE deletes appointments =====
+2026-12-13 15:09:08 | WARNING  | Part_F_Debugging      | Patient 1 had 2 appointments before the refresh and 0 after!
+2026-12-13 15:09:08 | INFO     | Part_F_Debugging      | Patient 1 still has 2 appointments after the refresh
+2026-12-13 15:09:08 | INFO     | Part_F_Debugging      | Debugging demo finished, see logs/hospital.log for the full tracebacks
