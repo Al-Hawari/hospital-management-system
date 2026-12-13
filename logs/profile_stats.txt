@@ -1,0 +1,23 @@
+         292862 function calls (239715 primitive calls) in 3.319 seconds
+
+   Ordered by: cumulative time
+   List reduced from 1566 to 15 due to restriction <15>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.001    0.001    3.319    3.319 C:\Users\user\Desktop\hospital-management-system\main.py:155(run_all_parts)
+        1    0.002    0.002    2.951    2.951 C:\Users\user\Desktop\hospital-management-system\main.py:129(run_part_e)
+        1    0.000    0.000    2.851    2.851 C:\Users\user\Desktop\hospital-management-system\Part_E_ApiIntegration.py:72(fetch_patients)
+        1    0.000    0.000    2.552    2.552 C:\Users\user\.aanaconda\Lib\site-packages\requests\api.py:62(get)
+        1    0.000    0.000    2.552    2.552 C:\Users\user\.aanaconda\Lib\site-packages\requests\api.py:14(request)
+        1    0.000    0.000    2.552    2.552 C:\Users\user\.aanaconda\Lib\site-packages\requests\sessions.py:500(request)
+        1    0.000    0.000    2.544    2.544 C:\Users\user\.aanaconda\Lib\site-packages\requests\sessions.py:673(send)
+        1    0.000    0.000    2.538    2.538 C:\Users\user\.aanaconda\Lib\site-packages\requests\adapters.py:590(send)
+        1    0.000    0.000    2.535    2.535 C:\Users\user\.aanaconda\Lib\site-packages\urllib3\connectionpool.py:592(urlopen)
+        1    0.000    0.000    2.534    2.534 C:\Users\user\.aanaconda\Lib\site-packages\urllib3\connectionpool.py:377(_make_request)
+        1    0.000    0.000    1.692    1.692 C:\Users\user\.aanaconda\Lib\site-packages\urllib3\connectionpool.py:1085(_validate_conn)
+        1    0.000    0.000    1.692    1.692 C:\Users\user\.aanaconda\Lib\site-packages\urllib3\connection.py:718(connect)
+        1    0.000    0.000    1.533    1.533 C:\Users\user\.aanaconda\Lib\site-packages\urllib3\connection.py:895(_ssl_wrap_socket_and_match_hostname)
+        1    0.000    0.000    1.516    1.516 C:\Users\user\.aanaconda\Lib\site-packages\urllib3\util\ssl_.py:410(ssl_wrap_socket)
+        1    1.473    1.473    1.473    1.473 {method 'load_verify_locations' of '_ssl._SSLContext' objects}
+
+
